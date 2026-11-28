@@ -108,6 +108,8 @@ private extension HabitsViewController {
         let alert = UIAlertController(title: "Новая привычка", message: nil, preferredStyle: .alert)
         alert.addTextField { textField in
             textField.placeholder = "Название привычки"
+            textField.returnKeyType = .done
+            textField.autocorrectionType = .default
         }
         
         let addAction = UIAlertAction(
