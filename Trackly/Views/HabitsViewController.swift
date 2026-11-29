@@ -110,6 +110,11 @@ private extension HabitsViewController {
             textField.placeholder = "Название привычки"
             textField.returnKeyType = .done
             textField.autocorrectionType = .default
+            textField.addTarget(
+                self,
+                action: #selector(self.limitHabitTextLength(_:)),
+                for: .editingChanged
+            )
         }
         
         let addAction = UIAlertAction(
@@ -124,7 +129,16 @@ private extension HabitsViewController {
         alert.addAction(addAction)
         present(alert, animated: true, completion: nil)
     }
+    
+    @objc private func limitHabitTextLength(_ textField: UITextField) {
+        let maxLength = 40
+        
+        if let text = textField.text, text.count > maxLength {
+            textField.text = String(text.prefix(maxLength))
+        }
+    }
 }
+
 
 
 
