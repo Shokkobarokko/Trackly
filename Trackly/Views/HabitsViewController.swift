@@ -121,10 +121,12 @@ private extension HabitsViewController {
             title: "Добавить",
             style: .default,
             handler: { action in
-                if let text = alert.textFields?.first?.text {
-                    self.viewModel.addHabit(text: text)
+                if let text = alert.textFields?.first?.text,
+                    !text.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty {
+                        self.viewModel.addHabit(text: text)
+                    }
                 }
-            }
+            
         )
         alert.addAction(addAction)
         present(alert, animated: true, completion: nil)
