@@ -32,7 +32,11 @@ final class HabitCell: UITableViewCell {
     private func setupCardView() {
         cardView.backgroundColor = .white
         cardView.layer.cornerRadius = 16
-        cardView.layer.masksToBounds = true
+        cardView.layer.shadowColor = UIColor.black.cgColor
+        cardView.layer.shadowOpacity = 0.08
+        cardView.layer.shadowOffset = CGSize(width: 0, height: 3)
+        cardView.layer.shadowRadius = 5
+        cardView.layer.masksToBounds = false
         
         contentView.addSubview(cardView)
         contentView.sendSubviewToBack(cardView)
