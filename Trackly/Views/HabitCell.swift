@@ -53,8 +53,14 @@ final class HabitCell: UITableViewCell {
             target: self,
             action: #selector(cardLongPressed)
         )
+        let tap = UITapGestureRecognizer(
+            target: self,
+            action: #selector(cardTapped)
+        )
         cardView.addGestureRecognizer(longPress)
+        cardView.addGestureRecognizer(tap)
         cardView.isUserInteractionEnabled = true
+       
     }
     
     private func setupCheckMarkView() {
@@ -198,6 +204,18 @@ final class HabitCell: UITableViewCell {
     @objc private func checkMarkTapped() {
         onCheckmarkTapped?()
     }
-}
+    
+    @objc private func cardTapped() {
+        print("card tapped")
+        UIView.animate(withDuration: 0.15) {
+            self.cardView.transform = CGAffineTransform(scaleX: 0.94, y: 0.94)
+        } completion: {_ in
+                UIView.animate(withDuration: 0.2) {
+                    self.cardView.transform = .identity
+                }
+            }
+        }
+    }
+
 
 
