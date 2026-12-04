@@ -143,6 +143,30 @@ private extension HabitsViewController {
             textField.text = String(text.prefix(maxLength))
         }
     }
+    
+    private func confirmHabitDeletion(at indexPath: IndexPath) {
+        let alert = UIAlertController(
+            title: "Удалить привычку?",
+            message: "Это действите нельзя отменить", preferredStyle: .alert
+        )
+        
+        let cancelAction = UIAlertAction(
+            title: "Отмена",
+            style: .cancel
+        )
+        
+        let deleteAction = UIAlertAction(
+            title: "Удалить",
+            style: .destructive
+        ) { [ weak self] _ in
+            self?.viewModel.deleteHabit(at: indexPath.row)
+        }
+        
+        alert.addAction(cancelAction)
+        alert.addAction(deleteAction)
+        
+        present(alert, animated: true)
+    }
 }
 
 
@@ -193,6 +217,8 @@ extension HabitsViewController: UITableViewDataSource {
         return cell
     }
     
+    
+    
 }
 
 //MARK: UITableViewDelegate
@@ -204,7 +230,7 @@ extension HabitsViewController: UITableViewDelegate {
         commit editingStyle: UITableViewCell.EditingStyle,
         forRowAt indexPath: IndexPath) {
             if editingStyle == .delete {
-                viewModel.deleteHabit(at: indexPath.row)
+                confirmHabitDeletion(at: indexPath)
             }
         }
     
@@ -244,6 +270,7 @@ extension HabitsViewController: UITableViewDelegate {
         )
         present(editVC, animated: true)
     }
+
     
 }
 //MARK: NavigationBar
