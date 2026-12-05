@@ -202,6 +202,8 @@ final class HabitCell: UITableViewCell {
     }
     
     @objc private func checkMarkTapped() {
+        
+        UIImpactFeedbackGenerator(style: .light).impactOccurred()
         onCheckmarkTapped?()
     }
     
