@@ -79,6 +79,7 @@ private extension HabitsViewController {
             blue: 242.0 / 255.0,
             alpha: 1
         )
+        tableView.keyboardDismissMode = .onDrag
     }
     
     func setupEmptyStateLabel() {
