@@ -25,6 +25,7 @@ final class HabitsViewController: UIViewController {
             self?.tableView.reloadData()
             self?.updateEmptyState()
         }
+        navigationController?.navigationBar.tintColor = .systemGreen
     }
     
     private func setupUI() {
