@@ -81,6 +81,7 @@ private extension HabitsViewController {
             alpha: 1
         )
         tableView.keyboardDismissMode = .onDrag
+        tableView.showsVerticalScrollIndicator = false
     }
     
     func setupEmptyStateLabel() {
