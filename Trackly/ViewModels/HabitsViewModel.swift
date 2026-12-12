@@ -16,7 +16,7 @@ final class HabitsViewModel {
 extension HabitsViewModel {
     func addHabit(text: String) {
         let trimmedText = text.trimmingCharacters(in: .whitespacesAndNewlines)
-        if trimmedText == "" {
+        if trimmedText.isEmpty {
             return
         }
         habits.append(Habit(text: trimmedText))
