@@ -92,6 +92,7 @@ final class HabitCell: UITableViewCell {
         checkMarkView.addGestureRecognizer(tapGesture)
         checkMarkView.isUserInteractionEnabled = true
         checkMarkView.isAccessibilityElement = true
+        checkMarkView.accessibilityLabel = "Отметить выполнение"
     }
     
     private func setupCheckImageView() {
