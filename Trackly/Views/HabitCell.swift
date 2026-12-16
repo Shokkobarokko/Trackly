@@ -95,6 +95,7 @@ final class HabitCell: UITableViewCell {
         checkMarkView.accessibilityLabel = "Отметить выполнение"
         checkMarkView.accessibilityHint = "Нажмите, чтобы отметить или снять отметку"
         checkMarkView.accessibilityTraits = .button
+        checkMarkView.accessibilityIdentifier = "habitCheckmark"
     }
     
     private func setupCheckImageView() {
