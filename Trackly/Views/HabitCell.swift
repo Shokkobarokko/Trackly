@@ -96,6 +96,7 @@ final class HabitCell: UITableViewCell {
         checkMarkView.accessibilityHint = "Нажмите, чтобы отметить или снять отметку"
         checkMarkView.accessibilityTraits = .button
         checkMarkView.accessibilityIdentifier = "habitCheckmark"
+        checkMarkView.accessibilityIdentifier = "habitCheckmark"
     }
     
     private func setupCheckImageView() {
@@ -169,6 +170,7 @@ final class HabitCell: UITableViewCell {
         
         checkImageView.isHidden = !isCompleted
         checkImageView.transform = .identity
+        checkMarkView.accessibilityValue = isCompleted ? "Выполнено" : "Не выполнено"
     }
     
     func animateCheckmark(isCompleted: Bool) {
