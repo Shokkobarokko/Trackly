@@ -25,7 +25,7 @@ extension HabitsViewModel {
     }
     
     func deleteHabit(at index: Int) {
-        guard index >= 0 && index < habits.count else {
+        guard habits.indices.contains(index) else {
             return
         }
         let habit = habits[index]
