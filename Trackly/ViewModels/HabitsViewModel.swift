@@ -45,7 +45,7 @@ extension HabitsViewModel {
             return
         }
         let trimmedText = text.trimmingCharacters(in: .whitespacesAndNewlines)
-        if trimmedText == "" {
+        if trimmedText.isEmpty {
             return
         }
         habits[index].text = trimmedText
