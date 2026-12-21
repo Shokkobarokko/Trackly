@@ -61,7 +61,7 @@ extension HabitsViewModel {
     }
     
     func isCompleted(habit: UUID, date: Date) -> Bool {
-        return completions.contains { completion in
+        completions.contains { completion in
             completion.habitID == habit && completion.date == Calendar.current.startOfDay(for: date)
         }
     }
