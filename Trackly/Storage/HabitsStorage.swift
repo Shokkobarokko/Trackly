@@ -23,7 +23,7 @@ enum HabitsStorage {
             return habits
         } catch {
             print(error)
-            return[]
+            return []
         }
     }
 }
