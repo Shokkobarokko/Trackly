@@ -35,6 +35,7 @@ final class EditHabitViewController: UIViewController {
         textField.text = habitText
         textField.autocapitalizationType = .sentences
         textField.borderStyle = .roundedRect
+        textField.clearButtonMode = .whileEditing
         view.addSubview(textField)
         textField.translatesAutoresizingMaskIntoConstraints = false
         NSLayoutConstraint.activate([
