@@ -82,7 +82,7 @@ final class EditHabitViewController: UIViewController {
     
     @objc private func saveButtonTapped() {
         let newText = textField.text
-        guard let newText = newText else { return }
+        guard let newText = textField.text,!newText.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty else { return }
         view.endEditing(true)
         onSave?(newText)
         dismiss(animated: true)
