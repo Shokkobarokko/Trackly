@@ -38,6 +38,8 @@ final class EditHabitViewController: UIViewController {
         textField.clearButtonMode = .whileEditing
         view.addSubview(textField)
         textField.translatesAutoresizingMaskIntoConstraints = false
+        textField.returnKeyType = .done
+        textField.addTarget(self, action: #selector(saveButtonTapped), for: .editingDidEndOnExit)
         NSLayoutConstraint.activate([
             textField.centerXAnchor.constraint(equalTo: view.centerXAnchor),
             textField.centerYAnchor.constraint(equalTo: view.centerYAnchor),
